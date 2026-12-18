@@ -1,0 +1,17 @@
+{
+  "versionCode": 18,
+  "versionName": "0.0.1",
+  "apkUrl": "https://aka.doubaocdn.com/s/0gP0e2mUtU",
+  "apkUrls": [
+    "https://aka.doubaocdn.com/s/0gP0e2mUtU",
+    "https://cdn.jsdelivr.net/gh/mod1900/supergate-updates@main/apk/SuperGate_0.0.1.apk.b64",
+    "https://fastly.jsdelivr.net/gh/mod1900/supergate-updates@main/apk/SuperGate_0.0.1.apk.b64",
+    "https://gcore.jsdelivr.net/gh/mod1900/supergate-updates@main/apk/SuperGate_0.0.1.apk.b64",
+    "https://raw.githubusercontent.com/mod1900/supergate-updates/main/apk/SuperGate_0.0.1.apk.b64",
+    "https://github.com/mod1900/supergate-updates/releases/download/v0.0.1/SuperGate_0.0.1.apk"
+  ],
+  "sha256": "baf5e888937258f7d66ffb85d970a0e4e6f9937c57ac5152c33f13949b226148",
+  "sizeBytes": 4671477,
+  "forceUpdate": false,
+  "notes": "SuperGate 0.0.1 应用内更新版\n• 首页新增「应用更新」卡片：点「检查更新」就能直接下载并安装新版本，不用再手动传安装包\n• 每天自动检查一次更新，有新版本会弹窗提醒，可点「稍后再说」\n• 下载前自动校验大小、SHA-256、包名、版本号和签名，校验不过会自动换备用下载地址\n• 网关、聊天、日志等原有功能保持不变"
+}

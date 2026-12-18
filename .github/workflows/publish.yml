@@ -1,0 +1,65 @@
+name: publish-supergate
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版本名，如 0.0.1"
+        required: true
+      sha256:
+        description: "安装包 SHA-256（小写十六进制）"
+        required: true
+      url:
+        description: "安装包临时下载地址"
+        required: true
+  push:
+    branches: [main]
+    paths:
+      - "trigger/**"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      VER: ${{ github.event.inputs.version || '0.0.1' }}
+      SHA: ${{ github.event.inputs.sha256 || 'baf5e888937258f7d66ffb85d970a0e4e6f9937c57ac5152c33f13949b226148' }}
+      SRC: ${{ github.event.inputs.url || 'https://aka.doubaocdn.com/s/0gP0e2mUtU' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify APK
+        run: |
+          set -e
+          curl -fL --retry 3 --retry-delay 2 -o "SuperGate_${VER}.apk" "$SRC"
+          echo "${SHA}  SuperGate_${VER}.apk" | sha256sum -c -
+          ls -la "SuperGate_${VER}.apk"
+
+      - name: Create release and upload APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          NOTES="release-notes/${VER}.md"
+          if [ ! -f "$NOTES" ]; then echo "SuperGate ${VER}" > "$NOTES"; fi
+          if ! gh release view "v${VER}" >/dev/null 2>&1; then
+            gh release create "v${VER}" --title "SuperGate ${VER}" --notes-file "$NOTES"
+          fi
+          gh release upload "v${VER}" "SuperGate_${VER}.apk" --clobber
+
+      - name: Publish base64 mirror
+        run: |
+          set -e
+          mkdir -p apk
+          base64 -w0 "SuperGate_${VER}.apk" > "apk/SuperGate_${VER}.apk.b64"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "apk/SuperGate_${VER}.apk.b64"
+          if git diff --cached --quiet; then
+            echo "mirror unchanged"
+          else
+            git commit -m "apk: SuperGate ${VER} base64 mirror"
+            git push
+          fi
